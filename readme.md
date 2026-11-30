@@ -61,7 +61,7 @@ Returns the value for the key, or `undefined` if the key does not exist or its v
 
 ### .set(key, value)
 
-Set a key-value pair. The value must be an object (required for `WeakRef`). Throws `TypeError` for primitives.
+Set a key-value pair. The value must be a non-null object or a function. Throws `TypeError` for primitives or `null`, leaving an existing entry for that key unchanged.
 
 ### .has(key)
 
