@@ -99,3 +99,26 @@ for (const method of ["get", "has"]) {
     });
   });
 }
+
+test.serial(
+  "an invalid replacement preserves the existing eviction registration",
+  (t) => {
+    withRegistryFixture((getRegistry, references) => {
+      const evicted = [];
+      const cache = new WeakCache({ onEvict: (key) => evicted.push(key) });
+      const value = { original: true };
+      cache.set("key", value);
+      const registry = getRegistry();
+      const [registration] = registry.registrations;
+
+      t.throws(() => cache.set("key", null), { instanceOf: TypeError });
+      t.throws(() => cache.set("key", 42), { instanceOf: TypeError });
+      t.is(cache.get("key"), value);
+      t.deepEqual(registry.registrations, [registration]);
+      references[0].value = undefined;
+      registry.callback(registration.held);
+      t.is(cache.size, 0);
+      t.deepEqual(evicted, ["key"]);
+    });
+  }
+);
