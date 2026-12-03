@@ -69,7 +69,7 @@ Returns `true` if the key exists and the value is still alive.
 
 ### .delete(key)
 
-Removes an entry. Returns `true` if the entry existed.
+Removes an entry. Returns `true` if its key was still registered, even if the value was already collected but finalization had not run. Explicit deletion does not call `onEvict`.
 
 ### .size
 
