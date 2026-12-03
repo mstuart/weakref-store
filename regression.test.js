@@ -122,3 +122,24 @@ test.serial(
     });
   }
 );
+
+test.serial(
+  "explicit deletion of a collected entry suppresses eviction",
+  (t) => {
+    withRegistryFixture((getRegistry, references) => {
+      const evicted = [];
+      const cache = new WeakCache({ onEvict: (key) => evicted.push(key) });
+      cache.set("collected", {});
+      const registry = getRegistry();
+      const { held } = registry.registrations[0];
+      references[0].value = undefined;
+      t.false(cache.has("collected"));
+      t.is(cache.size, 1);
+      t.true(cache.delete("collected"));
+      t.false(cache.delete("collected"));
+      t.is(cache.size, 0);
+      registry.callback(held);
+      t.deepEqual(evicted, []);
+    });
+  }
+);
