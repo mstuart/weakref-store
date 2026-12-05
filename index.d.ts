@@ -68,9 +68,10 @@ export default class WeakCache<
 
   /**
 	Delete an entry.
+	Explicit deletion does not invoke `onEvict`, including before finalization of a collected value.
 
 	@param key - The key to delete.
-	@returns `true` if the entry existed.
+	@returns `true` if the key was still registered, even if its value had already been collected.
 	*/
   delete(key: K): boolean;
 }
