@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: The shared registry fixtures model two distinct registry behaviors.
 import test from "ava";
 import WeakCache from "./index.js";
 
