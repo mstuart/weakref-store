@@ -1,6 +1,7 @@
 export interface WeakCacheOptions<K> {
   /**
 	Callback invoked with the key when an entry is evicted by garbage collection.
+	The entry is removed before the callback runs.
 
 	@param key - The key of the evicted entry.
 	*/

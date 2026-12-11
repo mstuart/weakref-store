@@ -89,6 +89,8 @@ Type: `object`
 Type: `(key) => void`
 
 Callback invoked with the key when an entry is evicted by garbage collection.
+The entry has already been removed when this callback runs, so the callback
+can insert a replacement for the same key.
 
 ### .get(key)
 
