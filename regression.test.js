@@ -144,3 +144,25 @@ test.serial(
     });
   }
 );
+
+test.serial("onEvict can repopulate the key after removal", (t) => {
+  withRegistryFixture((getRegistry, references) => {
+    const replacement = { fresh: true };
+    const cache = new WeakCache({
+      onEvict(key) {
+        t.is(key, "key");
+        t.false(cache.has(key));
+        t.is(cache.size, 0);
+        cache.set(key, replacement);
+      },
+    });
+    cache.set("key", {});
+    const registry = getRegistry();
+    const { held } = registry.registrations[0];
+    references[0].value = undefined;
+    registry.callback(held);
+
+    t.is(cache.get("key"), replacement);
+    t.is(cache.size, 1);
+  });
+});
