@@ -166,3 +166,10 @@ test.serial("onEvict can repopulate the key after removal", (t) => {
     t.is(cache.size, 1);
   });
 });
+
+test("rejects a non-callable eviction callback during construction", (t) => {
+  t.throws(() => new WeakCache({ onEvict: "log" }), {
+    instanceOf: TypeError,
+    message: "Expected onEvict to be a function",
+  });
+});
