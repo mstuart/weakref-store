@@ -13,7 +13,11 @@ export default class WeakCache {
 	@param {(...arguments_: unknown[]) => unknown} [options.onEvict] - Callback invoked with the key when an entry is evicted by GC.
 	*/
   constructor(options = {}) {
-    this.#onEvict = options.onEvict;
+    const { onEvict } = options;
+    if (onEvict !== undefined && typeof onEvict !== "function") {
+      throw new TypeError("Expected onEvict to be a function");
+    }
+    this.#onEvict = onEvict;
     this.#registry = new FinalizationRegistry(({ key, reference }) => {
       if (this.#map.get(key) !== reference) {
         return;
